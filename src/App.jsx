@@ -1,16 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarCheck } from "lucide-react";
 import ServiceForm from "./components/ServiceForm";
 import ServiceList from "./components/ServiceList";
 
 function App() {
-  const [services, setServices] = useState([
-    {
-      id: 1,
-      service: "Web Development",
-      category: "Development",
-    },
-  ]);
+  const [services, setServices] = useState(() => {
+    const savedServices = localStorage.getItem("services");
+
+    return savedServices ? JSON.parse(savedServices) : [];
+  });
 
   const [input, setInput] = useState("");
   const [category, setCategory] = useState("");
@@ -19,6 +17,10 @@ function App() {
   const totalServices = services.length;
   const totalCategories = new Set(services.map((service) => service.category));
   const categoryCount = totalCategories.size;
+
+  useEffect(() => {
+    localStorage.setItem("services", JSON.stringify(services));
+  }, [services]);
 
   function submitHandler(e) {
     e.preventDefault();

@@ -14,11 +14,15 @@ export default function ServiceList({ services, deleteHandler, editHandler }) {
             <p className="text-sm px-2">{service.category}</p>
           </div>
           <div className="flex flex-row gap-4 p-4">
-            <button type="button" onClick={() => editHandler(service)}>
+            <button
+              type="button"
+              className="cursor-pointer"
+              onClick={() => editHandler(service)}
+            >
               <Pencil size={18} />
             </button>
             <button
-              className=" cursor-pointer"
+              className="cursor-pointer"
               type="button"
               onClick={() => deleteHandler(service.id)}
             >

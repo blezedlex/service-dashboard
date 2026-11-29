@@ -1,3 +1,5 @@
+import { Save, Plus } from "lucide-react";
+
 export default function ServiceForm({
   submitHandler,
   input,
@@ -47,7 +49,15 @@ export default function ServiceForm({
           className="w-full bg-blue-500 p-4 my-3 border border-blue-500 rounded-lg text-lg font-bold"
           type="submit"
         >
-          {serviceId ? "^ Edit Service" : "+ Add Service"}
+          {serviceId ? (
+            <div className="flex flex-row justify-center gap-3">
+              <Save className="mt-1" size={20} /> Update Service
+            </div>
+          ) : (
+            <div className="flex flex-row justify-center gap-3">
+              <Plus className="mt-1" size={20} /> Add Service
+            </div>
+          )}
         </button>
       </form>
     </div>

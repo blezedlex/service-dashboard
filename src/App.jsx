@@ -15,8 +15,8 @@ function App() {
   const [serviceId, setServiceId] = useState(null);
 
   const totalServices = services.length;
-  const totalCategories = new Set(services.map((service) => service.category));
-  const categoryCount = totalCategories.size;
+  const uniqueCategories = new Set(services.map((service) => service.category));
+  const categoryCount = uniqueCategories.size;
 
   useEffect(() => {
     localStorage.setItem("services", JSON.stringify(services));
@@ -26,8 +26,8 @@ function App() {
     e.preventDefault();
 
     const trimmedService = input.trim();
-    const trimmedCategory = category.trim();
-    if (!trimmedService || !trimmedCategory) return;
+
+    if (!trimmedService || !category) return;
 
     if (serviceId) {
       setServices((prev) =>
@@ -36,7 +36,7 @@ function App() {
             ? {
                 ...service,
                 service: trimmedService,
-                category: trimmedCategory,
+                category: category,
               }
             : service,
         ),
@@ -45,7 +45,7 @@ function App() {
       const newService = {
         id: Date.now(),
         service: trimmedService,
-        category: trimmedCategory,
+        category: category,
       };
 
       setServices((prev) => [...prev, newService]);
@@ -57,6 +57,12 @@ function App() {
 
   function deleteHandler(id) {
     setServices((prev) => prev.filter((service) => service.id !== id));
+
+    if (id === serviceId) {
+      setInput("");
+      setCategory("");
+      setServiceId(null);
+    }
   }
 
   function editHandler(service) {
@@ -70,12 +76,7 @@ function App() {
       <header className="flex flex-row justify-between w-full bg-[#15213A] text-white p-4">
         <div className="flex justify-center items-center gap-4">
           <CalendarCheck size={26} className="text-blue-300" />
-          <h3
-            className="text-lg font-semibold
-    "
-          >
-            Service Booking
-          </h3>
+          <h3 className="text-lg font-semibold">Service Booking</h3>
         </div>
         <p>Dashboard</p>
       </header>
@@ -101,7 +102,6 @@ function App() {
         />
         <ServiceList
           services={services}
-          setServices={setServices}
           deleteHandler={deleteHandler}
           editHandler={editHandler}
         />
